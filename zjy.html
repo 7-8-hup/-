@@ -35,8 +35,9 @@ main{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column
 #sList::-webkit-scrollbar-track{background:transparent}
 #sList::-webkit-scrollbar-thumb{background:#d8d8e3;border-radius:3px}
 #sList::-webkit-scrollbar-thumb:hover{background:#b8b8c8}
-.s-title{font-size:12px;color:#999;font-weight:500;padding:4px 0;display:flex;align-items:center;justify-content:space-between}
-.s-title .tip{font-size:11px;color:#c4a000;font-weight:400}
+.s-title{font-size:12px;color:#999;font-weight:500;padding:4px 0;display:flex;align-items:center;gap:6px}
+.s-title #sTitleText{flex-shrink:0}
+.s-title .tip{font-size:11px;color:#9aa0a6;font-weight:400;flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:6px}
 .s-foot{display:flex;align-items:center;gap:8px;flex-shrink:0;padding:2px 0}
 .tone-row{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;padding:1px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tone-row::-webkit-scrollbar{display:none}
@@ -58,8 +59,14 @@ main{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column
 .s-card .s-text{flex:1;min-width:0;cursor:pointer;padding:2px 0;outline:none}
 .s-card .s-text:hover{color:#5b3dd6}
 .s-card .s-badge{font-size:11px;color:#999;background:#fff;padding:2px 8px;border-radius:8px;flex-shrink:0;font-weight:500}
-.s-card .s-edit{background:transparent;border:none;color:#c0c0c8;font-size:13px;cursor:pointer;padding:2px 6px;border-radius:6px;flex-shrink:0;transition:all .15s;line-height:1;opacity:.6}
+.s-card .s-edit{background:transparent;border:none;color:#9aa0aa;font-size:13px;cursor:pointer;padding:2px 6px;border-radius:6px;flex-shrink:0;transition:all .15s;line-height:1;opacity:.9}
 .s-card .s-edit:hover{background:#fff;color:#7c5cff;opacity:1}
+.s-card .s-copy{background:transparent;border:none;color:#9aa0aa;font-size:13px;cursor:pointer;padding:2px 5px;border-radius:6px;flex-shrink:0;transition:all .15s;line-height:1;opacity:.9}
+.s-card .s-copy:hover{background:#fff;color:#059669;opacity:1}
+.s-toggle{margin-left:0;border:none;background:transparent;color:#999;font-size:11px;font-family:inherit;padding:3px 7px;border-radius:7px;cursor:pointer;flex-shrink:0;line-height:1.3;transition:all .15s}
+.s-toggle:hover{background:#f0ecff;color:#5b3dd6}
+.suggestions.collapsed #sList,.suggestions.collapsed .s-foot{display:none}
+.suggestions.collapsed .s-title{padding-bottom:7px}
 .s-card.editing{background:#fff;box-shadow:0 0 0 1.5px #7c5cff}
 .s-card.editing .s-badge{display:none}
 .s-card .edit-input{flex:1;min-width:0;border:none;background:transparent;font-size:15px;font-family:inherit;color:#1a1a1a;outline:none;padding:2px 0;line-height:1.45;resize:none;min-height:22px}
@@ -221,6 +228,11 @@ main{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column
 .new-chat-btn{padding:8px 14px;border:none;border-radius:10px;background:#7c5cff;color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
 .new-chat-btn:hover{background:#6a4ae6}
 .session-list{flex:1;overflow-y:auto;padding:8px;-webkit-overflow-scrolling:touch}
+.session-search{padding:8px 12px 2px;flex-shrink:0}
+.session-search.hide{display:none}
+.session-search input{width:100%;height:36px;border:1.5px solid #ebebf0;background:#f8f8fb;border-radius:10px;padding:0 12px;font-size:13px;font-family:inherit;outline:none;color:#1a1a1a;box-sizing:border-box;transition:border-color .15s,background .15s}
+.session-search input:focus{border-color:#7c5cff;background:#fff}
+.session-search input::-webkit-search-cancel-button{cursor:pointer}
 .session-item{display:flex;align-items:center;gap:10px;padding:11px 8px 11px 12px;border-radius:12px;cursor:pointer;transition:background .15s;position:relative;margin-bottom:2px}
 .session-item:hover{background:#f5f5f7}
 .session-item.active{background:#f0ecff}
@@ -231,6 +243,7 @@ main{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column
 .session-item .session-title .m-tag.real{background:#dcfce7;color:#166534}
 .session-item .pin-icon{font-size:11px;color:#d97706;flex-shrink:0;line-height:1}
 .session-item .session-meta{font-size:11px;color:#999;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.session-item .session-hit{font-size:11px;color:#7c5cff;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .session-item .session-more{width:26px;height:26px;border:none;background:transparent;color:#c0c0c8;font-size:18px;cursor:pointer;border-radius:8px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;transition:all .15s;line-height:1;font-family:inherit;font-weight:bold;padding-bottom:4px}
 .session-item .session-more:hover{background:#e5e5ea;color:#666}
 @media (hover:none){.session-item .session-more{color:#999}}
@@ -532,7 +545,7 @@ main{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column
 </header>
 <main id="messages"><div class="empty">输入对方的话<br>获取 3 条回复建议</div></main>
 <section class="suggestions" id="suggestions">
-<div class="s-title"><span id="sTitleText">回复建议</span><span class="tip" id="sTitleTip">点文字改一下再复制，别照抄</span><span id="sTitleSpinner" style="display:none" class="spinner"></span></div>
+<div class="s-title"><span id="sTitleText">回复建议</span><span class="tip" id="sTitleTip">点字可改 · 📋 复制</span><span id="sTitleSpinner" style="display:none" class="spinner"></span><button class="s-toggle" id="sToggle" type="button">收起</button></div>
 <div class="s-foot"><div class="tone-row hide" id="toneRow"></div><button class="s-refresh" id="sRefresh"><span>🔄</span><span>换一批</span></button></div>
 <div id="sList"></div>
 </section>
@@ -549,7 +562,7 @@ main{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column
 <div class="composer">
 <button class="icon-btn" id="imageBtn" aria-label="图片" title="图片（也可以直接 Ctrl+V 粘贴或拖进来）">📷</button>
 <button class="me-btn" id="meBtn" title="记录我实际发出去的内容" aria-label="我发了">✍️</button>
-<input type="text" id="input" placeholder="对方说了什么..." autocomplete="off">
+<input type="text" id="input" placeholder="对方说了什么..." autocomplete="off" enterkeyhint="send">
 <button class="send-btn" id="sendBtn" aria-label="发送">↑</button>
 </div>
 <input type="file" id="fileInput" accept="image/*" style="display:none">
@@ -602,6 +615,7 @@ main{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column
 <div class="drawer-mask" id="drawerMask"></div>
 <aside class="drawer" id="drawer">
 <div class="drawer-header"><h2>对话</h2><button class="new-chat-btn" id="newChatBtn">+ 新对话</button></div>
+<div class="session-search" id="sessionSearchWrap"><input type="search" id="sessionSearch" placeholder="搜索人名 / 聊天内容..." autocomplete="off" enterkeyhint="search"></div>
 <div class="multi-toolbar" id="multiToolbar">
 <button class="mt-select-all" id="mtSelectAll">全选</button>
 <span class="mt-info" id="mtInfo">已选 0 项</span>
@@ -878,7 +892,7 @@ function createEmptyState(){
 return{schemaVersion:SCHEMA_VERSION,sessions:[],currentSessionId:'',apiKeys:{deepseek:'',zhipu:'',doubao:''},apiModels:{deepseek:'',zhipu:'',doubao:''},apiEnabled:{deepseek:true,zhipu:true,doubao:true},defaultProvider:'',myName:'',myGender:'',myStyle:'',styleSamples:[],styleWeight:{halfLifeDays:30},personalityCache:safeMap(),personProfiles:safeMap(),context:{history:40,samples:24},uiOpen:{api:false,style:false,backup:false}};
 }
 var state=createEmptyState();
-var runtime={imageBase64:null,loading:false,pendingDeleteIdx:-1,pendingMsgSessionId:'',editMsg:{sessionId:'',idx:-1},lastAutosaveAt:0,currentSpeakIdx:-1,currentSpeakText:'',suggestions:[],avoidSuggestions:[],coachResult:null,langProfile:null,sceneProfile:null,taLangProfile:null,taSceneProfile:null,toastTimer:null,quotaWarnedAt:0,cachedVoices:null,clearArmed:false,clearArmedTimer:null,collapsedGroups:safeMap(),analysisRunning:false,analysisMode:'personality',analysisTaName:'',sessionMenu:{targetId:''},renameTargetId:'',multiSelect:{active:false,selected:{}},classifyState:{running:false,pending:0,lastError:null,lastSuccessAt:0},pendingImport:{payload:null,fileName:''},pendingExtract:null,personPanelName:'',toneTimer:null,undo:null,snapshotInfo:null,testState:{}};
+var runtime={imageBase64:null,loading:false,pendingDeleteIdx:-1,pendingMsgSessionId:'',editMsg:{sessionId:'',idx:-1},lastAutosaveAt:0,currentSpeakIdx:-1,currentSpeakText:'',suggestions:[],avoidSuggestions:[],coachResult:null,langProfile:null,sceneProfile:null,taLangProfile:null,taSceneProfile:null,toastTimer:null,quotaWarnedAt:0,cachedVoices:null,clearArmed:false,clearArmedTimer:null,collapsedGroups:safeMap(),suggCollapsed:safeMap(),sessionQuery:'',analysisRunning:false,analysisMode:'personality',analysisTaName:'',sessionMenu:{targetId:''},renameTargetId:'',multiSelect:{active:false,selected:{}},classifyState:{running:false,pending:0,lastError:null,lastSuccessAt:0},pendingImport:{payload:null,fileName:''},pendingExtract:null,personPanelName:'',toneTimer:null,undo:null,snapshotInfo:null,testState:{}};
 var suggestionCache={};
 function syncRuntimeFromCache(sid){
 var c=suggestionCache[sid];
@@ -896,7 +910,7 @@ if(sid===state.currentSessionId)syncRuntimeFromCache(sid);
 function clearReplyFor(sid){delete suggestionCache[sid];if(sid===state.currentSessionId)syncRuntimeFromCache(sid)}
 var dom={};
 function bindDomRefs(){
-var ids=['messages','suggestions','sList','toneRow','sTitleText','sTitleTip','sTitleSpinner','sRefresh','imgPreview','previewImg','removeImg','extractBtn','extractDialog','extractDialogMask','extractBody','extractCancel','extractConfirm','imageBtn','fileInput','input','sendBtn','meBtn','headerTitle','statusBar','drawerBtn','drawer','drawerMask','newChatBtn','newChatOnlineBtn','newChatRealBtn','sessionList','settingsBtn','settings','closeSettings','apiForm','myName','myGenderSeg','myStyle','profilePanel','toast','sheet','sheetMask','sheetPreview','sheetCopy','sheetEdit','sheetDelete','sheetCancel','editMsgMask','editMsgDialog','editMsgInput','editMsgTime','editMsgCancel','editMsgSave','meInputMask','meInputPanel','meInputArea','meInputCtx','meInputCancel','meInputSave','samplesModal','samplesBody','closeSamples','dropHint','speakPanel','speakText','speakClose','speakCopy','speakPlay','speakSaid','apiHeadBadge','cardApi','cardStyle','profileDialog','profileDialogMask','pdTaName','pdStatus','pdCancel','pdSave','pdProfileBtn','weightSeg','weightHint','ctxSeg','ctxHint','sampSeg','sampHint','capPerPerson','capTotal','storageUsed','envInfo','envOrigin','envMeta','envWarn','autosaveRow','autosaveTime','autosaveCount','restoreAutosaveBtn','multiToolbar','mtSelectAll','mtInfo','mtDelete','mtCancel','newChatRow','sessionMenu','sessionMenuMask','pinLabel','renameMask','renameDialog','renameInput','renameCancel','renameSave','cardBackup','backupHeadBadge','backupSessionCount','backupSampleCount','backupSnapshot','exportBtn','importBtn','exportDialogMask','exportDialog','exportCancel','exportConfirm','importDialogMask','importDialog','importInfo','importCancel','importConfirm','importFileInput','inputTabs','itabChat','itabCoach','personalityPanel','personalityBody','personalityTitle','closePersonality','personalityCloseBtn','personalityReanalyze','personPanel','personBody','personClearBtn','personTitle','closePerson','personCloseBtn','personSaveBtn','personRelationSeg','personGenderSeg2','personCall','personLikes','personTaboos','personNote'];
+var ids=['messages','suggestions','sList','toneRow','sTitleText','sTitleTip','sTitleSpinner','sToggle','sRefresh','imgPreview','previewImg','removeImg','extractBtn','extractDialog','extractDialogMask','extractBody','extractCancel','extractConfirm','imageBtn','fileInput','input','sendBtn','meBtn','headerTitle','statusBar','drawerBtn','drawer','drawerMask','newChatBtn','newChatOnlineBtn','newChatRealBtn','sessionList','sessionSearchWrap','sessionSearch','settingsBtn','settings','closeSettings','apiForm','myName','myGenderSeg','myStyle','profilePanel','toast','sheet','sheetMask','sheetPreview','sheetCopy','sheetEdit','sheetDelete','sheetCancel','editMsgMask','editMsgDialog','editMsgInput','editMsgTime','editMsgCancel','editMsgSave','meInputMask','meInputPanel','meInputArea','meInputCtx','meInputCancel','meInputSave','samplesModal','samplesBody','closeSamples','dropHint','speakPanel','speakText','speakClose','speakCopy','speakPlay','speakSaid','apiHeadBadge','cardApi','cardStyle','profileDialog','profileDialogMask','pdTaName','pdStatus','pdCancel','pdSave','pdProfileBtn','weightSeg','weightHint','ctxSeg','ctxHint','sampSeg','sampHint','capPerPerson','capTotal','storageUsed','envInfo','envOrigin','envMeta','envWarn','autosaveRow','autosaveTime','autosaveCount','restoreAutosaveBtn','multiToolbar','mtSelectAll','mtInfo','mtDelete','mtCancel','newChatRow','sessionMenu','sessionMenuMask','pinLabel','renameMask','renameDialog','renameInput','renameCancel','renameSave','cardBackup','backupHeadBadge','backupSessionCount','backupSampleCount','backupSnapshot','exportBtn','importBtn','exportDialogMask','exportDialog','exportCancel','exportConfirm','importDialogMask','importDialog','importInfo','importCancel','importConfirm','importFileInput','inputTabs','itabChat','itabCoach','personalityPanel','personalityBody','personalityTitle','closePersonality','personalityCloseBtn','personalityReanalyze','personPanel','personBody','personClearBtn','personTitle','closePerson','personCloseBtn','personSaveBtn','personRelationSeg','personGenderSeg2','personCall','personLikes','personTaboos','personNote'];
 ids.forEach(function(id){dom[id]=document.getElementById(id)});
 }
 function toast(msg,dur,type,action){
@@ -1759,11 +1773,21 @@ bubble.addEventListener('mouseup',cancelPress);
 bubble.addEventListener('mouseleave',cancelPress);
 bubble.addEventListener('contextmenu',function(e){e.preventDefault();openActionSheet(idx)});
 }
+function applySuggestionCollapsed(session){
+var collapsed=!!runtime.suggCollapsed[(session&&session.id)||''];
+dom.suggestions.classList.toggle('collapsed',collapsed);
+if(dom.sToggle){
+dom.sToggle.textContent=collapsed?'展开':'收起';
+dom.sToggle.title=collapsed?'展开建议':'收起建议，露出聊天记录';
+dom.sToggle.setAttribute('aria-expanded',collapsed?'false':'true');
+}
+}
 function renderSuggestions(){
 var session=getCurrentSession();
 var mode=session.mode||'chat';
 var inputMode=getInputMode();
 renderToneChips();
+applySuggestionCollapsed(session);
 if(runtime.loading){
 dom.suggestions.classList.add('show');
 dom.sList.innerHTML='';
@@ -1804,16 +1828,17 @@ return;
 if(!runtime.suggestions||runtime.suggestions.length===0){dom.suggestions.classList.remove('show');dom.sList.innerHTML='';dom.sRefresh.style.display='none';return}
 dom.suggestions.classList.add('show');
 dom.sTitleText.textContent=mode==='real'?'你可以在现实中说':'回复建议';
-dom.sTitleTip.textContent=mode==='real'?'点击查看大字':'点文字改一下再复制';
+dom.sTitleTip.textContent=mode==='real'?'点大字查看 · 📋 复制':'点字可改 · 📋 复制';
 dom.sTitleTip.style.display='inline';
 var html='';
 runtime.suggestions.forEach(function(s,i){
-html+='<div class="s-card" data-idx="'+i+'"><div class="s-text" data-idx="'+i+'"'+(mode==='real'?' style="cursor:pointer;"':'')+'>'+esc(s.text)+'</div>'+(s.style?'<div class="s-badge">'+esc(s.style)+'</div>':'')+'<button class="s-edit" data-idx="'+i+'" aria-label="编辑">✎</button></div>';
+html+='<div class="s-card" data-idx="'+i+'"><div class="s-text" data-idx="'+i+'"'+(mode==='real'?' style="cursor:pointer;"':'')+'>'+esc(s.text)+'</div>'+(s.style?'<div class="s-badge">'+esc(s.style)+'</div>':'')+'<button class="s-copy" data-idx="'+i+'" aria-label="复制并记录" title="复制并记录为我说过">📋</button><button class="s-edit" data-idx="'+i+'" aria-label="编辑">✎</button></div>';
 });
 dom.sList.innerHTML=html;
 dom.sList.scrollTop=0;
 dom.sRefresh.style.display='flex';
 dom.sList.querySelectorAll('.s-text').forEach(function(el){el.addEventListener('click',function(){var idx=parseInt(el.dataset.idx);if(mode==='real')openSpeakPanel(idx);else enterEditMode(idx)})});
+dom.sList.querySelectorAll('.s-copy').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();copySuggestion(parseInt(btn.dataset.idx))})});
 dom.sList.querySelectorAll('.s-edit').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();enterEditMode(parseInt(btn.dataset.idx))})});
 }
 function renderCoachCard(coach){
@@ -2067,16 +2092,25 @@ save();
 dom.settings.classList.remove('show');
 }
 function openDrawer(){renderSessionList();dom.drawerMask.classList.add('show');dom.drawer.classList.add('show')}
-function closeDrawer(){dom.drawerMask.classList.remove('show');dom.drawer.classList.remove('show');if(runtime.multiSelect.active)exitMultiSelect();closeSessionMenu()}
+function closeDrawer(){dom.drawerMask.classList.remove('show');dom.drawer.classList.remove('show');if(runtime.multiSelect.active)exitMultiSelect();closeSessionMenu();runtime.sessionQuery='';if(dom.sessionSearch)dom.sessionSearch.value=''}
+function sessionMatchesQuery(s,q){
+if(!s||!q)return true;
+if(String(s.taName||'').toLowerCase().indexOf(q)>=0)return true;
+if(String(s.title||'').toLowerCase().indexOf(q)>=0)return true;
+return (s.messages||[]).some(function(m){return String((m&&m.text)||'').toLowerCase().indexOf(q)>=0});
+}
 function renderSessionList(){
 var isMulti=runtime.multiSelect.active;
 dom.multiToolbar.classList.toggle('show',isMulti);
 dom.newChatRow.classList.toggle('hide',isMulti);
+if(dom.sessionSearchWrap)dom.sessionSearchWrap.classList.toggle('hide',isMulti);
 if(isMulti)updateMultiToolbar();
-if(state.sessions.length===0){dom.sessionList.innerHTML='<div class="session-empty">还没有对话</div>';return}
+var query=(runtime.sessionQuery||'').trim().toLowerCase();
+var source=query?state.sessions.filter(function(s){return sessionMatchesQuery(s,query)}):state.sessions;
+if(source.length===0){dom.sessionList.innerHTML='<div class="session-empty">'+(query?'没有匹配的对话':'还没有对话')+'</div>';return}
 var UNNAMED='__unnamed__';
 var groups=safeMap();
-state.sessions.forEach(function(s){
+source.forEach(function(s){
 var key=(s.taName||'').trim()||UNNAMED;
 if(!groups[key])groups[key]={name:key,sessions:[]};
 groups[key].sessions.push(s);
@@ -2105,7 +2139,7 @@ var personBtn=g.isUnnamed?'':'<button class="sg-person" data-person="'+esc(g.nam
 var brainBtn=g.isUnnamed?'':'<button class="sg-brain" data-brain="'+esc(g.name)+'" title="分析「'+esc(g.name)+'」的性格">🧠</button>';
 html+='<div class="session-group-title" data-grouptoggle="'+esc(groupKey)+'">'+(g.isUnnamed?'未命名':esc(g.name))+'<span class="sg-count">'+g.sessions.length+'</span>'+(g.hasPinned?'<span class="sg-pin">📌</span>':'')+personBtn+brainBtn+'<span class="sg-arrow">▼</span></div>';
 }
-g.sessions.forEach(function(s){html+=renderSessionItemHtml(s,isMulti)});
+g.sessions.forEach(function(s){html+=renderSessionItemHtml(s,isMulti,query)});
 html+='</div>';
 });
 dom.sessionList.innerHTML=html;
@@ -2138,7 +2172,20 @@ openPersonPanel(btn.dataset.person);
 });
 });
 }
-function renderSessionItemHtml(s,isMulti){
+function findMessageHit(s,q){
+if(!q)return '';
+var msgs=s.messages||[];
+for(var i=0;i<msgs.length;i++){
+var t=String((msgs[i]&&msgs[i].text)||'');
+var idx=t.toLowerCase().indexOf(q);
+if(idx>=0){
+var start=Math.max(0,idx-10),end=Math.min(t.length,idx+q.length+20);
+return(start>0?'…':'')+t.slice(start,end)+(end<t.length?'…':'');
+}
+}
+return '';
+}
+function renderSessionItemHtml(s,isMulti,query){
 var isActive=s.id===state.currentSessionId;
 var isSelected=!!runtime.multiSelect.selected[s.id];
 var title=generateSessionTitle(s);
@@ -2152,8 +2199,9 @@ if(hasStatus)metaParts.push('📌 有情境');
 metaParts.push(count>0?count+' 条 · '+formatTime(s.updatedAt):'空对话');
 if(s.createdAt)metaParts.push('开始 '+fmtShortStart(s.createdAt));
 var meta=metaParts.join(' · ');
+var hit=query?findMessageHit(s,query):'';
 var itemCls='session-item'+(isActive?' active':'')+(isMulti?' multi':'')+(isSelected?' selected':'');
-return '<div class="'+itemCls+'" data-id="'+esc(s.id)+'"><div class="s-check">'+(isSelected?'✓':'')+'</div><div class="s-body"><div class="session-title">'+pinIcon+modeTag+esc(title)+'</div><div class="session-meta">'+esc(meta)+'</div></div>'+(isMulti?'':'<button class="session-more" data-more="'+esc(s.id)+'" aria-label="更多">⋯</button>')+'</div>';
+return '<div class="'+itemCls+'" data-id="'+esc(s.id)+'"><div class="s-check">'+(isSelected?'✓':'')+'</div><div class="s-body"><div class="session-title">'+pinIcon+modeTag+esc(title)+'</div><div class="session-meta">'+esc(meta)+'</div>'+(hit?'<div class="session-hit">'+esc(hit)+'</div>':'')+'</div>'+(isMulti?'':'<button class="session-more" data-more="'+esc(s.id)+'" aria-label="更多">⋯</button>')+'</div>';
 }
 function updateMultiToolbar(){
 var ids=Object.keys(runtime.multiSelect.selected);
@@ -2225,7 +2273,7 @@ s.title=newTitle;
 save();closeRenameDialog();renderSessionList();renderHeader();
 toast(newTitle?'已重命名':'已恢复自动标题',1200,'success');
 }
-function enterMultiSelect(){runtime.multiSelect.active=true;runtime.multiSelect.selected={};renderSessionList();toast('进入多选模式',1200)}
+function enterMultiSelect(){runtime.sessionQuery='';if(dom.sessionSearch)dom.sessionSearch.value='';runtime.multiSelect.active=true;runtime.multiSelect.selected={};renderSessionList();toast('进入多选模式',1200)}
 function exitMultiSelect(){runtime.multiSelect.active=false;runtime.multiSelect.selected={};renderSessionList()}
 function toggleMultiSelect(id){
 if(runtime.multiSelect.selected[id])delete runtime.multiSelect.selected[id];
@@ -2514,6 +2562,22 @@ renderMessages();renderSuggestions();renderHeader();
 var tail=taName?'（'+taName+'）':'';
 if(isDup){toast('✅ 已记录'+tail+'（样本已存在，未重复学习）',1800,'success')}
 else{toast('✅ 已记录'+tail+' · 样本 '+state.styleSamples.length+' 条',1600,'success')}
+}
+function copySuggestion(idx){
+var list=runtime.suggestions||[];
+if(!list[idx])return;
+var text=list[idx].text;
+var session=getCurrentSession();
+var sid=session.id;
+var lastTa=getLastTaText(session);
+var taName=session.taName||'';
+copyText(text);
+session.messages.push({role:'me',text:text,manual:true,ts:Date.now()});
+session.updatedAt=Date.now();
+addStyleSample(text,lastTa,taName);
+clearReplyFor(sid);
+save();renderMessages();renderSuggestions();renderHeader();
+toast('📋 已复制并记录',1500,'success');
 }
 function enterEditMode(idx){
 if(!runtime.suggestions||!runtime.suggestions[idx])return;
@@ -2986,6 +3050,7 @@ if(runtime.imageBase64){usedApi=getImageApi();if(!usedApi){toast('没有已启�
 else{usedApi=getDefaultApi();if(!usedApi){toast('没有已启用的 API，请去设置里检查',2200,'error');openSettings();return}}
 var session=getCurrentSession();
 var requestSessionId=session.id;
+runtime.suggCollapsed[requestSessionId]=false;
 var originalInput=text;
 if(inputMode==='coach'){
 if(!text){toast('教练模式需要先输入你想说的话',1500,'error');return}
@@ -3046,6 +3111,7 @@ var toneToast=opts.reason==='tone'?'🎚️ 已按新语气重出一批':'✅ �
 var inputMode=getInputMode();
 var session=getCurrentSession();
 var requestSessionId=session.id;
+runtime.suggCollapsed[requestSessionId]=false;
 if(inputMode==='coach'){
 var cachedC=suggestionCache[requestSessionId];
 var draft=cachedC&&cachedC.coach&&cachedC.coach.draft;
@@ -3625,6 +3691,12 @@ dom.settingsBtn.addEventListener('click',openSettings);
 dom.closeSettings.addEventListener('click',closeSettings);
 dom.headerTitle.addEventListener('click',function(e){if(e.target.closest('[data-act="mode"]')){e.stopPropagation();toggleSessionMode()}});
 dom.drawerBtn.addEventListener('click',openDrawer);
+if(dom.sessionSearch){
+dom.sessionSearch.addEventListener('input',function(){runtime.sessionQuery=this.value;renderSessionList()});
+dom.sessionSearch.addEventListener('keydown',function(e){
+if(e.key==='Escape'){e.stopPropagation();this.value='';runtime.sessionQuery='';renderSessionList();this.blur()}
+});
+}
 dom.drawerMask.addEventListener('click',closeDrawer);
 dom.newChatBtn.addEventListener('click',function(){handleNewChat('chat')});
 dom.newChatOnlineBtn.addEventListener('click',function(){handleNewChat('chat')});
@@ -3637,6 +3709,12 @@ openProfileDialog();
 dom.sendBtn.addEventListener('click',handleSend);
 dom.input.addEventListener('keydown',function(e){if(isRealEnter(e)){e.preventDefault();handleSend()}});
 dom.sRefresh.addEventListener('click',function(){regenerateSuggestions()});
+dom.sToggle.addEventListener('click',function(e){
+e.stopPropagation();
+var s=getCurrentSession();
+runtime.suggCollapsed[s.id]=!runtime.suggCollapsed[s.id];
+applySuggestionCollapsed(s);
+});
 dom.itabChat.addEventListener('click',function(){setInputMode('chat')});
 dom.itabCoach.addEventListener('click',function(){setInputMode('coach')});
 dom.extractBtn.addEventListener('click',extractConversation);
